@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #0F172A;" stylesheets="@../styles/matrix-desktop.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.matrixai.controller.GstReportsController">
+   <top>
+      <VBox spacing="10.0" style="-fx-background-color: #1E293B; -fx-padding: 14; -fx-border-color: #334155; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <VBox>
+                     <children>
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #38BDF8;" text="GST &amp; STATUTORY COMPLIANCE (TAMIL NADU - 33)" />
+                        <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;" text="Automated GSTR-1, GSTR-3B &amp; ITC Reconciliation Engine" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label style="-fx-text-fill: #CBD5E1; -fx-font-weight: bold;" text="Period From:" />
+                  <DatePicker fx:id="dtFrom" prefHeight="36.0" prefWidth="130.0" />
+                  <Label style="-fx-text-fill: #CBD5E1; -fx-font-weight: bold;" text="To:" />
+                  <DatePicker fx:id="dtTo" prefHeight="36.0" prefWidth="130.0" />
+                  <Button onAction="#handleGenerateReports" prefHeight="36.0" style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Generate GST Reports" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+         <tabs>
+            <!-- Tab 1: GSTR-1 -->
+            <Tab text="GSTR-1 (Outward Supplies)">
+               <content>
+                  <VBox spacing="14.0" style="-fx-padding: 16;">
+                     <children>
+                        <!-- Summary Cards -->
+                        <HBox spacing="14.0">
+                           <children>
+                              <VBox prefHeight="85.0" prefWidth="250.0" style="-fx-background-color: #1E293B; -fx-padding: 12; -fx-background-radius: 6; -fx-border-color: #0284C7; -fx-border-width: 0 0 0 4;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px; -fx-font-weight: bold;" text="B2B SUPPLIES (WITH GSTIN)" />
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblB2bSummary" style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;" text="0 Bills | ₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="85.0" prefWidth="250.0" style="-fx-background-color: #1E293B; -fx-padding: 12; -fx-background-radius: 6; -fx-border-color: #10B981; -fx-border-width: 0 0 0 4;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px; -fx-font-weight: bold;" text="B2C RETAIL SUPPLIES (CONSUMER)" />
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblB2cSummary" style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;" text="0 Bills | ₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="85.0" prefWidth="250.0" style="-fx-background-color: #1E293B; -fx-padding: 12; -fx-background-radius: 6; -fx-border-color: #38BDF8; -fx-border-width: 0 0 0 4;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px; -fx-font-weight: bold;" text="DOCUMENTS ISSUED" />
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblDocRange" style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;" text="Total Docs: 0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <Label style="-fx-text-fill: #F8FAFC; -fx-font-size: 14px; -fx-font-weight: bold;" text="HSN-wise Summary of Outward Supplies:" />
+                        <TableView fx:id="tblHsnSummary" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colHsnCode" prefWidth="120.0" text="HSN Code" />
+                              <TableColumn fx:id="colHsnDesc" prefWidth="240.0" text="Description" />
+                              <TableColumn fx:id="colHsnQty" prefWidth="100.0" text="Total Qty" />
+                              <TableColumn fx:id="colHsnTaxable" prefWidth="140.0" text="Taxable Value (₹)" />
+                              <TableColumn fx:id="colHsnCgst" prefWidth="120.0" text="Central Tax CGST (₹)" />
+                              <TableColumn fx:id="colHsnSgst" prefWidth="120.0" text="State Tax SGST (₹)" />
+                              <TableColumn fx:id="colHsnIgst" prefWidth="120.0" text="Integrated Tax IGST (₹)" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- Tab 2: GSTR-3B -->
+            <Tab text="GSTR-3B (Monthly Summary)">
+               <content>
+                  <VBox spacing="16.0" style="-fx-padding: 20;">
+                     <children>
+                        <Label style="-fx-text-fill: #38BDF8; -fx-font-size: 15px; -fx-font-weight: bold;" text="3.1 Tax on Outward Supplies &amp; Inward Supplies liable to Reverse Charge:" />
+                        <HBox spacing="14.0">
+                           <children>
+                              <VBox prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: #1E293B; -fx-padding: 12; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Total Taxable Value" />
+                                    <Label fx:id="lbl3bOutTaxable" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: #1E293B; -fx-padding: 12; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Outward CGST" />
+                                    <Label fx:id="lbl3bOutCgst" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: #1E293B; -fx-padding: 12; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Outward SGST" />
+                                    <Label fx:id="lbl3bOutSgst" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <Label style="-fx-text-fill: #38BDF8; -fx-font-size: 15px; -fx-font-weight: bold;" text="4. Eligible Input Tax Credit (ITC from Inward Purchases):" />
+                        <HBox spacing="14.0">
+                           <children>
+                              <VBox prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: #1E293B; -fx-padding: 12; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Inward Purchase Taxable" />
+                                    <Label fx:id="lbl3bItcTaxable" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: #1E293B; -fx-padding: 12; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Input CGST" />
+                                    <Label fx:id="lbl3bItcCgst" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: #1E293B; -fx-padding: 12; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Input SGST" />
+                                    <Label fx:id="lbl3bItcSgst" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <Label style="-fx-text-fill: #10B981; -fx-font-size: 16px; -fx-font-weight: bold;" text="5. Net GST Tax Payable in Cash (Outward Tax - Eligible ITC):" />
+                        <HBox spacing="14.0">
+                           <children>
+                              <VBox prefHeight="90.0" prefWidth="250.0" style="-fx-background-color: #0F172A; -fx-padding: 14; -fx-background-radius: 6; -fx-border-color: #10B981; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 12px; -fx-font-weight: bold;" text="NET CGST PAYABLE" />
+                                    <Label fx:id="lbl3bNetCgst" style="-fx-text-fill: #10B981; -fx-font-size: 20px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="90.0" prefWidth="250.0" style="-fx-background-color: #0F172A; -fx-padding: 14; -fx-background-radius: 6; -fx-border-color: #10B981; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 12px; -fx-font-weight: bold;" text="NET SGST PAYABLE" />
+                                    <Label fx:id="lbl3bNetSgst" style="-fx-text-fill: #10B981; -fx-font-size: 20px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="90.0" prefWidth="250.0" style="-fx-background-color: #0F172A; -fx-padding: 14; -fx-background-radius: 6; -fx-border-color: #10B981; -fx-border-width: 2;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 12px; -fx-font-weight: bold;" text="TOTAL NET TAX PAYABLE" />
+                                    <Label fx:id="lbl3bTotalNetPayable" style="-fx-text-fill: #10B981; -fx-font-size: 22px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <!-- Tab 3: Detailed Sales Tax Register -->
+            <Tab text="Sales Tax Register (Outward)">
+               <content>
+                  <VBox spacing="10.0" style="-fx-padding: 14;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label style="-fx-text-fill: #38BDF8; -fx-font-weight: bold; -fx-font-size: 14px;" text="Detailed Invoice-Level Sales Tax Register" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button onAction="#handleExportSalesRegister" prefHeight="34.0" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Export Sales Register (Excel)" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblSalesRegister" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colSalInv" prefWidth="120.0" text="Invoice No" />
+                              <TableColumn fx:id="colSalDate" prefWidth="140.0" text="Date &amp; Time" />
+                              <TableColumn fx:id="colSalCustomer" prefWidth="160.0" text="Customer Name" />
+                              <TableColumn fx:id="colSalGstin" prefWidth="140.0" text="GSTIN" />
+                              <TableColumn fx:id="colSalPos" prefWidth="120.0" text="POS (Place of Supply)" />
+                              <TableColumn fx:id="colSalType" prefWidth="80.0" text="Supply Type" />
+                              <TableColumn fx:id="colSalTaxable" prefWidth="120.0" text="Taxable Value (Rs)" />
+                              <TableColumn fx:id="colSalCgst" prefWidth="100.0" text="CGST (Rs)" />
+                              <TableColumn fx:id="colSalSgst" prefWidth="100.0" text="SGST (Rs)" />
+                              <TableColumn fx:id="colSalIgst" prefWidth="100.0" text="IGST (Rs)" />
+                              <TableColumn fx:id="colSalTotal" prefWidth="130.0" text="Invoice Total (Rs)" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- Tab 4: Detailed Purchase Tax Register -->
+            <Tab text="Purchase Tax Register (Inward ITC)">
+               <content>
+                  <VBox spacing="10.0" style="-fx-padding: 14;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label style="-fx-text-fill: #10B981; -fx-font-weight: bold; -fx-font-size: 14px;" text="Supplier Bill-Level Inward Tax Register (GSTR-2B ITC)" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button onAction="#handleExportPurchaseRegister" prefHeight="34.0" style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Export Purchase Register (Excel)" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblPurchaseRegister" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colPurBill" prefWidth="120.0" text="Bill No" />
+                              <TableColumn fx:id="colPurDate" prefWidth="140.0" text="Bill Date" />
+                              <TableColumn fx:id="colPurVendor" prefWidth="180.0" text="Supplier Name" />
+                              <TableColumn fx:id="colPurGstin" prefWidth="150.0" text="Supplier GSTIN" />
+                              <TableColumn fx:id="colPurPos" prefWidth="120.0" text="Place of Supply" />
+                              <TableColumn fx:id="colPurType" prefWidth="100.0" text="Supply Type" />
+                              <TableColumn fx:id="colPurTaxable" prefWidth="120.0" text="Taxable Value (Rs)" />
+                              <TableColumn fx:id="colPurCgst" prefWidth="100.0" text="Input CGST (Rs)" />
+                              <TableColumn fx:id="colPurSgst" prefWidth="100.0" text="Input SGST (Rs)" />
+                              <TableColumn fx:id="colPurIgst" prefWidth="100.0" text="Input IGST (Rs)" />
+                              <TableColumn fx:id="colPurTotal" prefWidth="130.0" text="Bill Total (Rs)" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>
+

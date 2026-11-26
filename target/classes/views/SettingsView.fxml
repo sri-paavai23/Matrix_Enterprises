@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #F8FAFC;" stylesheets="@../styles/matrix-desktop.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.matrixai.controller.SettingsController">
+   <top>
+      <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-padding: 14 18; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: 800; -fx-text-fill: #172033;" text="APPLICATION SETTINGS, LICENSES &amp; USER MANAGEMENT" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleSaveSettings" prefHeight="36.0" styleClass="btn-primary" text="💾 Save Pharmacy Profile" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+
+   <center>
+      <HBox spacing="16.0" style="-fx-padding: 18 20;" BorderPane.alignment="CENTER">
+         <children>
+            <!-- Left: Pharmacy & Statutory Licenses Profile -->
+            <VBox prefWidth="480.0" spacing="14.0" styleClass="matrix-card" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label style="-fx-text-fill: #172033; -fx-font-size: 14px; -fx-font-weight: 800;" text="Pharmacy Profile &amp; Statutory Licenses" />
+
+                  <GridPane hgap="10.0" vgap="10.0">
+                     <columnConstraints>
+                        <ColumnConstraints minWidth="130.0" prefWidth="130.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+
+                     <children>
+                        <Label style="-fx-text-fill: #7B8494; -fx-font-weight: 600;" text="Pharmacy Name:" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtPharmacyName" promptText="Shree Velammal Pharmacy" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label style="-fx-text-fill: #7B8494; -fx-font-weight: 600;" text="Drug License (20B):" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtDl20b" promptText="TN-MD-20B-12345" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label style="-fx-text-fill: #7B8494; -fx-font-weight: 600;" text="Drug License (21B):" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtDl21b" promptText="TN-MD-21B-67890" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label style="-fx-text-fill: #7B8494; -fx-font-weight: 600;" text="GSTIN (Tamil Nadu):" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtGstin" promptText="33AABCU9603R1ZM" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label style="-fx-text-fill: #7B8494; -fx-font-weight: 600;" text="Premises Address:" GridPane.rowIndex="4" />
+                        <TextField fx:id="txtAddress" promptText="14, Sannathi Street, Madurai - 625001" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                        <Label style="-fx-text-fill: #7B8494; -fx-font-weight: 600;" text="Contact Phone:" GridPane.rowIndex="5" />
+                        <TextField fx:id="txtPhone" promptText="0452-2345678" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                     </children>
+                  </GridPane>
+
+                  <Region prefHeight="10.0" />
+                  <Label style="-fx-text-fill: #172033; -fx-font-size: 14px; -fx-font-weight: 800;" text="Financial Year &amp; Closing" />
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Label fx:id="lblActiveFyDetails" style="-fx-text-fill: #1C9A8E; -fx-font-weight: bold;" text="Active FY: FY 2026-27" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleCloseFinancialYear" styleClass="btn-danger" text="🔒 Close Financial Year" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <!-- Right: Staff Users & Security PIN -->
+            <VBox prefWidth="480.0" spacing="14.0" styleClass="matrix-card" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label style="-fx-text-fill: #172033; -fx-font-size: 14px; -fx-font-weight: 800;" text="Staff Operators &amp; Fast-Billing PIN Management" />
+                  <TableView fx:id="tblUsers" prefHeight="220.0" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colUserName" prefWidth="180.0" text="Staff Name" />
+                        <TableColumn fx:id="colUserRole" prefWidth="110.0" text="Role" />
+                        <TableColumn fx:id="colUserStatus" prefWidth="90.0" text="Status" />
+                     </columns>
+                  </TableView>
+
+                  <VBox spacing="8.0" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 6; -fx-border-color: #E5E7EB; -fx-border-width: 1; -fx-border-radius: 6;">
+                     <children>
+                        <Label style="-fx-text-fill: #172033; -fx-font-size: 12px; -fx-font-weight: bold;" text="Backend Credential Policy:" />
+                        <Label style="-fx-text-fill: #7B8494; -fx-font-size: 11px; -fx-font-style: italic;" text="Operator passwords and BCrypt hashes are centrally controlled via source configuration (SecurityCredentialsConfig). Frontend password changes are restricted." wrapText="true" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

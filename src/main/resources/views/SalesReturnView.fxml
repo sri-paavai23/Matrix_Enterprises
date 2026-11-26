@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #F8FAFC;" stylesheets="@../styles/matrix-desktop.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.matrixai.controller.SalesReturnController">
+   <top>
+      <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-padding: 14 18; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: 800; -fx-text-fill: #172033;" text="SALES RETURN &amp; CREDIT NOTE MANAGEMENT" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleProcessReturn" prefHeight="36.0" styleClass="btn-danger" text="↩ Process Return &amp; Issue Credit Note" />
+               </children>
+            </HBox>
+
+            <!-- Search Invoice -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="Find Original Invoice:" />
+                  <TextField fx:id="txtSearchInvoice" prefHeight="36.0" prefWidth="260.0" promptText="Enter Invoice No (e.g. INV-202611...)" />
+                  <Button onAction="#handleSearchInvoice" prefHeight="36.0" styleClass="btn-primary" text="Search Invoice" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblInvoiceDetails" style="-fx-text-fill: #16A36A; -fx-font-size: 13px; -fx-font-weight: bold;" text="" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+
+   <!-- Center: Items to Return -->
+   <center>
+      <VBox spacing="8.0" style="-fx-padding: 14 18;" BorderPane.alignment="CENTER">
+         <children>
+            <Label style="-fx-text-fill: #172033; -fx-font-size: 13px; -fx-font-weight: bold;" text="Select Items and Quantities to Return:" />
+            <TableView fx:id="tblReturnItems" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colMedicine" prefWidth="240.0" text="Medicine Name" />
+                  <TableColumn fx:id="colBatch" prefWidth="110.0" text="Batch No" />
+                  <TableColumn fx:id="colOriginalQty" prefWidth="95.0" text="Sold Qty" />
+                  <TableColumn fx:id="colReturnQty" prefWidth="110.0" text="Return Qty" />
+                  <TableColumn fx:id="colUnitPrice" prefWidth="95.0" text="Unit Price (₹)" />
+                  <TableColumn fx:id="colRefundAmount" prefWidth="120.0" text="Refund Total (₹)" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+
+   <!-- Bottom: Reason & Refund Total -->
+   <bottom>
+      <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #FFFFFF; -fx-padding: 14 20; -fx-border-color: #E5E7EB; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+         <children>
+            <VBox spacing="4.0">
+               <children>
+                  <Label style="-fx-text-fill: #7B8494; -fx-font-size: 11px; -fx-font-weight: 600;" text="Reason for Return:" />
+                  <ComboBox fx:id="cmbReturnReason" prefHeight="36.0" prefWidth="220.0" />
+               </children>
+            </VBox>
+
+            <VBox spacing="4.0">
+               <children>
+                  <Label style="-fx-text-fill: #7B8494; -fx-font-size: 11px; -fx-font-weight: 600;" text="Customer Remarks:" />
+                  <TextField fx:id="txtRemarks" prefHeight="36.0" prefWidth="300.0" promptText="Unused, packaging intact" />
+               </children>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <VBox alignment="CENTER_RIGHT">
+               <children>
+                  <Label style="-fx-text-fill: #7B8494; -fx-font-size: 11px; -fx-font-weight: 600;" text="TOTAL REFUND PAYABLE:" />
+                  <Label fx:id="lblTotalRefund" style="-fx-text-fill: #EF4444; -fx-font-size: 22px; -fx-font-weight: 900;" text="₹ 0.00" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

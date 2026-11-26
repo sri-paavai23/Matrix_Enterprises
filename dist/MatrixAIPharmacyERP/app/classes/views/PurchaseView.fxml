@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #0F172A;" stylesheets="@../styles/matrix-desktop.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.matrixai.controller.PurchaseController">
+   <top>
+      <VBox spacing="10.0" style="-fx-background-color: #1E293B; -fx-padding: 14; -fx-border-color: #334155; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #38BDF8;" text="PURCHASE INWARD ENTRY (SUPPLIER INVOICE)" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleSavePurchase" prefHeight="38.0" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="💾 Save Purchase &amp; Post ITC" />
+                  <Button onAction="#handleClearForm" prefHeight="38.0" style="-fx-background-color: #475569; -fx-text-fill: white; -fx-cursor: hand;" text="Clear Form" />
+               </children>
+            </HBox>
+
+            <!-- Invoice & Supplier Info -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Supplier / Vendor:" />
+                        <ComboBox fx:id="cmbVendors" prefHeight="36.0" prefWidth="250.0" promptText="Select Distributor / C&amp;F..." />
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Supplier Invoice No:" />
+                        <TextField fx:id="txtInvoiceNumber" prefHeight="36.0" prefWidth="180.0" promptText="e.g. INV-98432" />
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Invoice Date:" />
+                        <DatePicker fx:id="dtInvoiceDate" prefHeight="36.0" prefWidth="150.0" />
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Payment Status:" />
+                        <ComboBox fx:id="cmbPaymentStatus" prefHeight="36.0" prefWidth="130.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+
+   <!-- Center: Inward Items Table -->
+   <center>
+      <VBox spacing="8.0" style="-fx-padding: 12;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label style="-fx-text-fill: #F8FAFC; -fx-font-size: 13px; -fx-font-weight: bold;" text="Inward Stock Batches:" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleAddNewItemRow" style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="+ Add Medicine Line" />
+               </children>
+            </HBox>
+
+            <TableView fx:id="tblPurchaseItems" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colMedicine" prefWidth="220.0" text="Medicine Name" />
+                  <TableColumn fx:id="colBatchNo" prefWidth="100.0" text="Batch No" />
+                  <TableColumn fx:id="colExpiry" prefWidth="95.0" text="Expiry (MM/yy)" />
+                  <TableColumn fx:id="colQty" prefWidth="70.0" text="Qty" />
+                  <TableColumn fx:id="colFreeQty" prefWidth="70.0" text="Free Qty" />
+                  <TableColumn fx:id="colBuyRate" prefWidth="85.0" text="Buy Rate (₹)" />
+                  <TableColumn fx:id="colMrp" prefWidth="80.0" text="MRP (₹)" />
+                  <TableColumn fx:id="colSaleRate" prefWidth="80.0" text="Sale Rate (₹)" />
+                  <TableColumn fx:id="colGstRate" prefWidth="70.0" text="GST %" />
+                  <TableColumn fx:id="colLineTotal" prefWidth="95.0" text="Amount (₹)" />
+                  <TableColumn fx:id="colAction" prefWidth="65.0" text="Del" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+
+   <!-- Bottom: Totals Bar -->
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" spacing="24.0" style="-fx-background-color: #1E293B; -fx-padding: 12 24; -fx-border-color: #334155; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER_LEFT">
+               <children>
+                  <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Taxable Subtotal:" />
+                  <Label fx:id="lblSubtotal" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="₹ 0.00" />
+               </children>
+            </VBox>
+
+            <VBox alignment="CENTER_LEFT">
+               <children>
+                  <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Input CGST (ITC):" />
+                  <Label fx:id="lblCgst" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="₹ 0.00" />
+               </children>
+            </VBox>
+
+            <VBox alignment="CENTER_LEFT">
+               <children>
+                  <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Input SGST (ITC):" />
+                  <Label fx:id="lblSgst" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="₹ 0.00" />
+               </children>
+            </VBox>
+
+            <VBox alignment="CENTER_LEFT">
+               <children>
+                  <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" text="Total Inward Invoice Value:" />
+                  <Label fx:id="lblTotalAmount" style="-fx-text-fill: #10B981; -fx-font-size: 20px; -fx-font-weight: bold;" text="₹ 0.00" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
+

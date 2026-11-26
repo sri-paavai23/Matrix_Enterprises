@@ -1,0 +1,13 @@
+package com.matrixai.repository;
+
+import com.matrixai.entity.ReconciliationItem;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface ReconciliationItemRepository extends JpaRepository<ReconciliationItem, String> {
+    List<ReconciliationItem> findByReconciliationRunId(String reconciliationRunId);
+}
+

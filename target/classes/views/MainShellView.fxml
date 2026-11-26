@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootBorderPane" prefHeight="850.0" prefWidth="1380.0" 
+            stylesheets="@../styles/matrix-desktop.css" 
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.matrixai.controller.MainShellController">
+
+    <!-- TOP HEADER -->
+    <top>
+        <HBox fx:id="topHeaderBar" alignment="CENTER_LEFT" spacing="16.0" styleClass="top-header-bar">
+            <!-- Left Branding with Shield Icon -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <StackPane prefHeight="38.0" prefWidth="38.0" style="-fx-background-color: #E6F7F5; -fx-background-radius: 8px;">
+                    <Label text="🛡" style="-fx-text-fill: #1C9A8E; -fx-font-size: 18px;" />
+                </StackPane>
+                <VBox spacing="1.0">
+                    <Label text="SRI'S PHARMA HUB" style="-fx-font-size: 16px; -fx-font-weight: 900; -fx-text-fill: #172033;" />
+                    <Label text="AUTOMATED ERP &amp; ACCOUNTING" style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #7B8494;" />
+                </VBox>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- Right Status Indicators and Controls -->
+            <HBox alignment="CENTER" spacing="12.0">
+                <Label fx:id="lblDbStatus" text="● ONLINE" styleClass="status-pill" />
+                <Label fx:id="lblActiveFY" text="FY 2026-27 Active" styleClass="status-pill" />
+                <Label fx:id="lblUserStaff" text="Pharmacist: Dr. Sri (ADMIN)" styleClass="status-pill" 
+                       style="-fx-background-color: #FEF3C7; -fx-text-fill: #B45309; -fx-border-color: #FDE68A;" />
+                <Label fx:id="lblClock" text="12:00:00 PM" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #172033;" />
+                <Button fx:id="btnLockSession" text="Lock [Esc]" onAction="#handleLockSession" styleClass="btn-outline" />
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox fx:id="sidebarContainer" prefWidth="260.0" minWidth="260.0" maxWidth="260.0" styleClass="sidebar-container">
+            <!-- Brand Identity: Teal Rounded Square + White Cross -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-padding: 4 6 12 6;">
+                <StackPane prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #1C9A8E; -fx-background-radius: 9px;">
+                    <Label text="✚" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: 900;" />
+                </StackPane>
+                <VBox spacing="0">
+                    <Label text="SRI'S PHARMA" style="-fx-text-fill: #7B8494; -fx-font-size: 11px; -fx-font-weight: 800;" />
+                    <Label text="HUB" style="-fx-text-fill: #172033; -fx-font-size: 21px; -fx-font-weight: 900;" />
+                </VBox>
+            </HBox>
+
+            <Separator style="-fx-background-color: #E5E7EB; -fx-opacity: 0.6;">
+                <VBox.margin><Insets bottom="6.0" top="2.0" /></VBox.margin>
+            </Separator>
+
+            <!-- Scrollable Navigation Items -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS" 
+                        style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;">
+                <VBox spacing="6.0" style="-fx-padding: 2 4 8 0;">
+                    <Label text="OPERATIONS" styleClass="sidebar-title" />
+
+                    <Button fx:id="navDashboard" onAction="#showDashboard" maxWidth="Infinity" styleClass="nav-button">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="F1" styleClass="shortcut-badge" />
+                                <Label text="Dashboard" />
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="navPosBilling" onAction="#showPosBilling" maxWidth="Infinity" styleClass="nav-button nav-button-active">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="F2" styleClass="shortcut-badge" />
+                                <Label text="POS Billing" />
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="navCounterSale" onAction="#showCounterSale" maxWidth="Infinity" styleClass="nav-button">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="F3" styleClass="shortcut-badge" />
+                                <Label text="Counter Sale (OTC)" />
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="navInventory" onAction="#showInventory" maxWidth="Infinity" styleClass="nav-button">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="F4" styleClass="shortcut-badge" />
+                                <Label text="Inventory &amp; Batches" />
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="navPurchases" onAction="#showPurchases" maxWidth="Infinity" styleClass="nav-button">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="F5" styleClass="shortcut-badge" />
+                                <Label text="Purchases (Inward)" />
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="navSalesReturns" onAction="#showSalesReturns" maxWidth="Infinity" styleClass="nav-button">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="F6" styleClass="shortcut-badge" />
+                                <Label text="Sales Returns &amp; Notes" />
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="navHistory" onAction="#showHistory" maxWidth="Infinity" styleClass="nav-button">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="F7" styleClass="shortcut-badge" />
+                                <Label text="Sales Invoices" />
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Separator style="-fx-background-color: #E5E7EB; -fx-opacity: 0.6;">
+                        <VBox.margin><Insets top="6.0" bottom="6.0" /></VBox.margin>
+                    </Separator>
+
+                    <Label text="MASTER DATA" styleClass="sidebar-title" />
+
+                    <Button fx:id="navMastery" onAction="#showMastery" maxWidth="Infinity" styleClass="nav-button">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="📁" style="-fx-font-size: 14px;" />
+                                <Label text="Mastery" />
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Separator style="-fx-background-color: #E5E7EB; -fx-opacity: 0.6;">
+                        <VBox.margin><Insets top="6.0" bottom="6.0" /></VBox.margin>
+                    </Separator>
+
+                    <Label text="EXECUTIVE &amp; AUDIT" styleClass="sidebar-title" />
+
+                    <Button fx:id="navReports" onAction="#showReports" maxWidth="Infinity" styleClass="nav-button">
+                        <graphic>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="📊" style="-fx-font-size: 14px;" />
+                                <Label text="Reports (Admin)" />
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Separator style="-fx-background-color: #E5E7EB; -fx-opacity: 0.6;">
+                        <VBox.margin><Insets top="6.0" bottom="6.0" /></VBox.margin>
+                    </Separator>
+
+                    <!-- Clickable Single Parent Attribute for Statutory & Accounts -->
+                    <VBox spacing="4.0">
+                        <Button fx:id="navAccountsParent" onAction="#toggleAccountsMenu" maxWidth="Infinity" styleClass="nav-button nav-parent-button">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <Label text="🏛" style="-fx-font-size: 15px;" />
+                                    <Label text="Statutory &amp; Accounts" style="-fx-font-weight: 700; -fx-font-size: 14px;" HBox.hgrow="ALWAYS" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="lblAccountsArrow" text="▶" style="-fx-font-size: 11px; -fx-text-fill: #7B8494; -fx-font-weight: bold;" />
+                                </HBox>
+                            </graphic>
+                        </Button>
+
+                        <!-- Sub-menu: Opened on click, with nested side-alignment -->
+                        <VBox fx:id="vboxAccountsSubmenu" spacing="4.0" visible="false" managed="false" styleClass="sidebar-submenu">
+                            <VBox.margin>
+                                <Insets left="14.0" />
+                            </VBox.margin>
+                            <children>
+                                <Button fx:id="navAccounting" onAction="#showAccounting" maxWidth="Infinity" styleClass="nav-button nav-sub-button">
+                                    <graphic>
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <Label text="F8" styleClass="shortcut-badge" />
+                                            <Label text="Accounting &amp; Ledgers" />
+                                        </HBox>
+                                    </graphic>
+                                </Button>
+
+                                <Button fx:id="navGstCompliance" onAction="#showGstCompliance" maxWidth="Infinity" styleClass="nav-button nav-sub-button">
+                                    <graphic>
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <Label text="F9" styleClass="shortcut-badge" />
+                                            <Label text="GST &amp; GSTR Recon" />
+                                        </HBox>
+                                    </graphic>
+                                </Button>
+
+                                <Button fx:id="navScheduleH1" onAction="#showScheduleH1" maxWidth="Infinity" styleClass="nav-button nav-sub-button">
+                                    <graphic>
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <Label text="F10" styleClass="shortcut-badge" />
+                                            <Label text="Schedule H1 Register" />
+                                        </HBox>
+                                    </graphic>
+                                </Button>
+
+                                <Button fx:id="navSettings" onAction="#showSettings" maxWidth="Infinity" styleClass="nav-button nav-sub-button">
+                                    <graphic>
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <Label text="F11" styleClass="shortcut-badge" />
+                                            <Label text="Settings &amp; Mastery" />
+                                        </HBox>
+                                    </graphic>
+                                </Button>
+
+                                <Button fx:id="navBackup" onAction="#showBackupRestore" maxWidth="Infinity" styleClass="nav-button nav-sub-button">
+                                    <graphic>
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <Label text="F12" styleClass="shortcut-badge" />
+                                            <Label text="Backup &amp; Disaster Rec" />
+                                        </HBox>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Sidebar Footer: Avatar N + VPMS v1.0 • Salem, TN -->
+            <VBox style="-fx-padding: 6 2 2 2;">
+                <Separator style="-fx-background-color: #E5E7EB; -fx-opacity: 0.6;">
+                    <VBox.margin><Insets bottom="8.0" top="4.0" /></VBox.margin>
+                </Separator>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 8 10; -fx-background-color: #F8FAFC; -fx-background-radius: 8px; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-border-radius: 8px;">
+                    <StackPane prefHeight="34.0" prefWidth="34.0" style="-fx-background-color: #1C9A8E; -fx-background-radius: 17px;">
+                        <Label text="N" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" />
+                    </StackPane>
+                    <VBox spacing="1">
+                        <Label text="SRI'S PHARMA HUB" style="-fx-text-fill: #172033; -fx-font-size: 12px; -fx-font-weight: 800;" />
+                        <Label text="VPMS v1.0 • Salem, TN" style="-fx-text-fill: #7B8494; -fx-font-size: 10px; -fx-font-weight: 600;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- CENTER DYNAMIC CONTENT AREA -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="main-content-pane">
+            <!-- Dynamic view injected here by MainShellController -->
+        </StackPane>
+    </center>
+
+</BorderPane>

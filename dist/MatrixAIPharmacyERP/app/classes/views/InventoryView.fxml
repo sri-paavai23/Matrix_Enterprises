@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #0F172A;" stylesheets="@../styles/matrix-desktop.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.matrixai.controller.InventoryController">
+   <top>
+      <VBox spacing="12.0" style="-fx-background-color: #1E293B; -fx-padding: 14; -fx-border-color: #334155; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #38BDF8;" text="INVENTORY &amp; BATCH MASTER" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleExportExcel" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="📥 Export Valuation (Excel)" />
+                  <Button onAction="#handleOpenStockAdjustment" style="-fx-background-color: #F59E0B; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="⚖ Stock Adjustment / Write-off" />
+                  <Button onAction="#handleOpenAddProduct" style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="+ Add Product Master" />
+               </children>
+            </HBox>
+
+            <!-- Search & Filters -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <TextField fx:id="txtSearchInventory" prefHeight="36.0" prefWidth="350.0" promptText="Filter by Medicine, Salt, Batch, HSN, Rack..." />
+                  <ComboBox fx:id="cmbFilterStatus" prefHeight="36.0" prefWidth="180.0" promptText="All Inventory" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblTotalValuation" style="-fx-text-fill: #38BDF8; -fx-font-size: 14px; -fx-font-weight: bold;" text="Total Valuation: ₹ 0.00" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+
+   <center>
+      <VBox spacing="8.0" style="-fx-padding: 12;" BorderPane.alignment="CENTER">
+         <children>
+            <TableView fx:id="tblInventory" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colMedicine" prefWidth="220.0" text="Medicine Name" />
+                  <TableColumn fx:id="colDosage" prefWidth="90.0" text="Dosage" />
+                  <TableColumn fx:id="colBatch" prefWidth="100.0" text="Batch No" />
+                  <TableColumn fx:id="colExpiry" prefWidth="95.0" text="Expiry Date" />
+                  <TableColumn fx:id="colRack" prefWidth="75.0" text="Rack" />
+                  <TableColumn fx:id="colStock" prefWidth="80.0" text="Stock" />
+                  <TableColumn fx:id="colBuyRate" prefWidth="85.0" text="Buy Rate" />
+                  <TableColumn fx:id="colMrp" prefWidth="85.0" text="MRP" />
+                  <TableColumn fx:id="colSaleRate" prefWidth="85.0" text="Sale Rate" />
+                  <TableColumn fx:id="colValuation" prefWidth="110.0" text="Valuation (₹)" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
+

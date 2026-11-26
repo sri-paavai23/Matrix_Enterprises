@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #F8FAFC;" stylesheets="@../styles/matrix-desktop.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.matrixai.controller.PosBillingController">
+   <top>
+      <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-padding: 12 16; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: #172033;" text="[F2] MEDICINE SEARCH:" />
+                  <TextField fx:id="txtSearchProduct" prefHeight="38.0" prefWidth="440.0" promptText="Type Medicine Name, Salt, HSN or scan barcode..." styleClass="pos-search-input" />
+                  <Label style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: #172033;" text="QTY:" />
+                  <TextField fx:id="txtQuantity" alignment="CENTER" prefHeight="38.0" prefWidth="70.0" promptText="Qty" text="1" styleClass="pos-search-input" />
+                  <Button fx:id="btnAddSelected" onAction="#handleAddSearchResult" prefHeight="38.0" styleClass="btn-primary" text="+ ADD TO BILL [Enter]" />
+
+                  <Region HBox.hgrow="ALWAYS" />
+
+                  <Label fx:id="lblScheduleH1Alert" style="-fx-background-color: #FEF2F2; -fx-text-fill: #EF4444; -fx-padding: 6 12; -fx-background-radius: 4; -fx-border-color: #FECACA; -fx-border-width: 1; -fx-border-radius: 4; -fx-font-weight: bold; -fx-font-size: 12px;" text="⚠️ SCHEDULE H1 DRUG IN CART: DOCTOR REG NO MANDATORY" visible="false" />
+               </children>
+            </HBox>
+
+            <!-- Search Autocomplete / Quick Matches Table -->
+            <TableView fx:id="tblSearchResults" maxHeight="150.0" prefHeight="130.0" styleClass="table-view" visible="false">
+               <columns>
+                  <TableColumn fx:id="colSearchName" prefWidth="290.0" text="Medicine Name" />
+                  <TableColumn fx:id="colSearchForm" prefWidth="110.0" text="Dosage" />
+                  <TableColumn fx:id="colSearchBatch" prefWidth="130.0" text="Best Batch" />
+                  <TableColumn fx:id="colSearchExp" prefWidth="100.0" text="Expiry" />
+                  <TableColumn fx:id="colSearchMrp" prefWidth="100.0" text="MRP (₹)" />
+                  <TableColumn fx:id="colSearchRack" prefWidth="90.0" text="Rack" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </top>
+
+   <!-- Center: Active Billing Cart Table -->
+   <center>
+      <VBox spacing="8.0" style="-fx-padding: 14;" BorderPane.alignment="CENTER">
+         <children>
+            <TableView fx:id="tblCart" editable="true" prefHeight="400.0" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colCartIndex" prefWidth="40.0" text="#" />
+                  <TableColumn fx:id="colCartName" prefWidth="280.0" text="Medicine / Item Description" />
+                  <TableColumn fx:id="colCartBatch" prefWidth="110.0" text="Batch No" />
+                  <TableColumn fx:id="colCartExp" prefWidth="85.0" text="Expiry" />
+                  <TableColumn fx:id="colCartQty" prefWidth="80.0" text="Qty" />
+                  <TableColumn fx:id="colCartMrp" prefWidth="90.0" text="MRP (₹)" />
+                  <TableColumn fx:id="colCartDisc" prefWidth="80.0" text="Disc %" />
+                  <TableColumn fx:id="colCartGst" prefWidth="75.0" text="GST %" />
+                  <TableColumn fx:id="colCartTotal" prefWidth="100.0" text="Amount (₹)" />
+                  <TableColumn fx:id="colCartAction" prefWidth="70.0" text="Action" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+
+   <!-- Right & Bottom: Customer, Prescriber, Totals & Hotkeys -->
+   <right>
+      <VBox prefWidth="340.0" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-padding: 14; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 0 1;" BorderPane.alignment="CENTER">
+         <children>
+            <!-- Prescriber Section -->
+            <VBox spacing="6.0" style="-fx-background-color: #F8FAFC; -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: #E5E7EB; -fx-border-width: 1; -fx-border-radius: 6;">
+               <children>
+                  <Label style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #1C9A8E;" text="[F4] PRESCRIBER / DOCTOR (FORM 35 H1):" />
+                  <TextField fx:id="txtDoctorName" promptText="Doctor Name (e.g. Dr. A. Ramanathan)" />
+                  <TextField fx:id="txtDoctorRegNo" promptText="Medical Council Reg No (Mandatory for H1)" />
+               </children>
+            </VBox>
+
+            <!-- Customer Section -->
+            <VBox spacing="6.0" style="-fx-background-color: #F8FAFC; -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: #E5E7EB; -fx-border-width: 1; -fx-border-radius: 6;">
+               <children>
+                  <Label style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #1C9A8E;" text="[F5] PATIENT / CUSTOMER:" />
+                  <TextField fx:id="txtCustomerPhone" promptText="Mobile No (10 digits)" />
+                  <TextField fx:id="txtCustomerName" promptText="Patient / Customer Name" />
+               </children>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- Financial Totals Box -->
+            <VBox spacing="8.0" styleClass="pos-totals-panel">
+               <children>
+                  <HBox>
+                     <children>
+                        <Label styleClass="pos-total-label" text="Subtotal (Taxable):" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblSubtotal" style="-fx-text-fill: white; -fx-font-size: 13px;" text="₹ 0.00" />
+                     </children>
+                  </HBox>
+                  <HBox>
+                     <children>
+                        <Label styleClass="pos-total-label" text="CGST:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblCgst" style="-fx-text-fill: white; -fx-font-size: 13px;" text="₹ 0.00" />
+                     </children>
+                  </HBox>
+                  <HBox>
+                     <children>
+                        <Label styleClass="pos-total-label" text="SGST:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblSgst" style="-fx-text-fill: white; -fx-font-size: 13px;" text="₹ 0.00" />
+                     </children>
+                  </HBox>
+                  <HBox>
+                     <children>
+                        <Label styleClass="pos-total-label" text="Round Off:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblRoundOff" style="-fx-text-fill: white; -fx-font-size: 13px;" text="₹ 0.00" />
+                     </children>
+                  </HBox>
+
+                  <Region prefHeight="1.0" style="-fx-background-color: rgba(255,255,255,0.15);" />
+
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: 800;" text="NET PAYABLE:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblGrandTotal" styleClass="pos-grand-total" text="₹ 0.00" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <!-- Checkout Buttons -->
+            <VBox spacing="8.0">
+               <children>
+                  <Button fx:id="btnCashCheckout" maxWidth="1.7976931348623157E308" onAction="#handleCashCheckout" prefHeight="44.0" styleClass="btn-success" text="[F10] CASH &amp; INSTANT PRINT" />
+                  <Button fx:id="btnUpiCheckout" maxWidth="1.7976931348623157E308" onAction="#handleUpiCheckout" prefHeight="40.0" styleClass="btn-primary" text="[F12] UPI / CARD CHECKOUT" />
+                  <Button fx:id="btnClearBill" maxWidth="1.7976931348623157E308" onAction="#handleClearBill" prefHeight="34.0" styleClass="btn-outline" text="[Esc] CLEAR BILL" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </right>
+
+   <!-- Bottom Fast Hotkey Bar -->
+   <bottom>
+      <HBox alignment="CENTER_LEFT" spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-padding: 8 16; -fx-border-color: #E5E7EB; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+         <children>
+            <Label style="-fx-text-fill: #1C9A8E; -fx-font-size: 11px; -fx-font-weight: bold;" text="[F2] Search" />
+            <Label style="-fx-text-fill: #CBD5E1; -fx-font-size: 11px;" text="|" />
+            <Label style="-fx-text-fill: #1C9A8E; -fx-font-size: 11px; -fx-font-weight: bold;" text="[F4] Doctor" />
+            <Label style="-fx-text-fill: #CBD5E1; -fx-font-size: 11px;" text="|" />
+            <Label style="-fx-text-fill: #1C9A8E; -fx-font-size: 11px; -fx-font-weight: bold;" text="[F5] Patient" />
+            <Label style="-fx-text-fill: #CBD5E1; -fx-font-size: 11px;" text="|" />
+            <Label style="-fx-text-fill: #1C9A8E; -fx-font-size: 11px; -fx-font-weight: bold;" text="[F8] Hold Bill" />
+            <Label style="-fx-text-fill: #CBD5E1; -fx-font-size: 11px;" text="|" />
+            <Label style="-fx-text-fill: #1C9A8E; -fx-font-size: 11px; -fx-font-weight: bold;" text="[F9] Recall Bill" />
+            <Label style="-fx-text-fill: #CBD5E1; -fx-font-size: 11px;" text="|" />
+            <Label style="-fx-text-fill: #16A36A; -fx-font-size: 11px; -fx-font-weight: bold;" text="[F10] Cash" />
+            <Label style="-fx-text-fill: #CBD5E1; -fx-font-size: 11px;" text="|" />
+            <Label style="-fx-text-fill: #3B82F6; -fx-font-size: 11px; -fx-font-weight: bold;" text="[F12] UPI/Card" />
+            <Label style="-fx-text-fill: #CBD5E1; -fx-font-size: 11px;" text="|" />
+            <Label style="-fx-text-fill: #EF4444; -fx-font-size: 11px; -fx-font-weight: bold;" text="[Esc] Clear" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblBillStatus" style="-fx-text-fill: #16A36A; -fx-font-size: 12px; -fx-font-weight: bold;" text="Ready for new bill" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

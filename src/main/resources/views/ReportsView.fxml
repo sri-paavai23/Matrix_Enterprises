@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane style="-fx-background-color: #F8FAFC;" stylesheets="@../styles/matrix-desktop.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.matrixai.controller.ReportsController">
+
+    <!-- Top Header -->
+    <top>
+        <VBox spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-padding: 14 20; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <StackPane prefHeight="36.0" prefWidth="36.0" style="-fx-background-color: #FEF3C7; -fx-background-radius: 8px;">
+                            <Label text="📊" style="-fx-font-size: 18px;" />
+                        </StackPane>
+                        <VBox spacing="2.0">
+                            <Label text="EXECUTIVE AUDIT &amp; FINANCIAL REPORTS (ADMIN ONLY)" style="-fx-font-size: 16px; -fx-font-weight: 900; -fx-text-fill: #172033;" />
+                            <Label text="Live Database Reporting: Regular Sales, Isolated Counter Sales, Inward Purchases, Available Stock Formula &amp; Operations" style="-fx-font-size: 11px; -fx-text-fill: #7B8494; -fx-font-weight: 600;" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblSecurityPill" text="🔒 ADMIN PRIVILEGE VERIFIED" styleClass="status-pill"
+                               style="-fx-background-color: #FEF3C7; -fx-text-fill: #B45309; -fx-border-color: #FDE68A; -fx-font-weight: bold;" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <!-- Center TabPane for the 5 Report Categories -->
+    <center>
+        <TabPane fx:id="tabPaneReports" tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 10 16 16 16;">
+            <tabs>
+                <!-- TAB 1: SALES REPORTS -->
+                <Tab text="  A. Sales Reports  ">
+                    <VBox spacing="10.0" style="-fx-padding: 12 0 0 0;">
+                        <!-- Filter & Action Bar -->
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Report:" style="-fx-font-weight: bold;" />
+                            <ComboBox fx:id="cmbSalesReportType" prefWidth="220.0" />
+
+                            <Label text="From:" style="-fx-font-weight: bold;" />
+                            <DatePicker fx:id="dtSalesFrom" prefWidth="130.0" />
+                            <Label text="To:" style="-fx-font-weight: bold;" />
+                            <DatePicker fx:id="dtSalesTo" prefWidth="130.0" />
+
+                            <TextField fx:id="txtSearchSales" prefWidth="180.0" promptText="Filter invoice / party..." />
+                            <Button onAction="#handleGenerateSalesReports" text="⟳ Generate" styleClass="btn-primary" />
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Button onAction="#handlePrintSales" text="🖶 Print" styleClass="btn-outline" />
+                            <Button onAction="#handleExportSalesExcel" text="📥 Excel (.xlsx)" styleClass="btn-outline" />
+                            <Button onAction="#handleExportSalesPdf" text="📄 PDF" styleClass="btn-outline" />
+                        </HBox>
+
+                        <!-- Totals Bar -->
+                        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #F1F5F9; -fx-padding: 8 14; -fx-background-radius: 6;">
+                            <Label fx:id="lblSalesCount" text="Records: 0" style="-fx-font-weight: bold; -fx-text-fill: #334155;" />
+                            <Label fx:id="lblSalesTax" text="Total GST: ₹ 0.00" style="-fx-font-weight: bold; -fx-text-fill: #475569;" />
+                            <Label fx:id="lblSalesProfit" text="Total Gross Profit: ₹ 0.00" style="-fx-font-weight: bold; -fx-text-fill: #0D9488;" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblSalesTotal" text="Net Sales Revenue: ₹ 0.00" style="-fx-font-size: 14px; -fx-font-weight: 900; -fx-text-fill: #172033;" />
+                        </HBox>
+
+                        <TableView fx:id="tblSalesReports" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colSalesDate" prefWidth="140.0" text="Date &amp; Time" />
+                                <TableColumn fx:id="colSalesInv" prefWidth="160.0" text="Document No" />
+                                <TableColumn fx:id="colSalesCust" prefWidth="220.0" text="Customer / Patient" />
+                                <TableColumn fx:id="colSalesDoc" prefWidth="190.0" text="Doctor / Channel" />
+                                <TableColumn fx:id="colSalesMode" prefWidth="90.0" text="Mode" />
+                                <TableColumn fx:id="colSalesTax" prefWidth="100.0" text="Tax (₹)" />
+                                <TableColumn fx:id="colSalesProfit" prefWidth="110.0" text="Profit (₹)" />
+                                <TableColumn fx:id="colSalesAmount" prefWidth="120.0" text="Amount (₹)" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- TAB 2: PURCHASE REPORTS -->
+                <Tab text="  B. Purchase Reports  ">
+                    <VBox spacing="10.0" style="-fx-padding: 12 0 0 0;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Report:" style="-fx-font-weight: bold;" />
+                            <ComboBox fx:id="cmbPurchaseReportType" prefWidth="240.0" />
+
+                            <Label text="From:" style="-fx-font-weight: bold;" />
+                            <DatePicker fx:id="dtPurchaseFrom" prefWidth="130.0" />
+                            <Label text="To:" style="-fx-font-weight: bold;" />
+                            <DatePicker fx:id="dtPurchaseTo" prefWidth="130.0" />
+
+                            <TextField fx:id="txtSearchPurchase" prefWidth="180.0" promptText="Filter invoice / supplier..." />
+                            <Button onAction="#handleGeneratePurchaseReports" text="⟳ Generate" styleClass="btn-primary" />
+
+                            <Region HBox.hgrow="ALWAYS" />
+
+                            <Button onAction="#handlePrintPurchases" text="🖶 Print" styleClass="btn-outline" />
+                            <Button onAction="#handleExportPurchaseExcel" text="📥 Excel (.xlsx)" styleClass="btn-outline" />
+                            <Button onAction="#handleExportPurchasePdf" text="📄 PDF" styleClass="btn-outline" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #F1F5F9; -fx-padding: 8 14; -fx-background-radius: 6;">
+                            <Label fx:id="lblPurchaseCount" text="Inward Invoices: 0" style="-fx-font-weight: bold; -fx-text-fill: #334155;" />
+                            <Label fx:id="lblPurchaseTaxable" text="Taxable Value: ₹ 0.00" style="-fx-font-weight: bold; -fx-text-fill: #475569;" />
+                            <Label fx:id="lblPurchaseTax" text="Input Tax (ITC): ₹ 0.00" style="-fx-font-weight: bold; -fx-text-fill: #0284C7;" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblPurchaseTotal" text="Total Purchases: ₹ 0.00" style="-fx-font-size: 14px; -fx-font-weight: 900; -fx-text-fill: #172033;" />
+                        </HBox>
+
+                        <TableView fx:id="tblPurchaseReports" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colPurDate" prefWidth="120.0" text="Invoice Date" />
+                                <TableColumn fx:id="colPurInv" prefWidth="160.0" text="Supplier Invoice No" />
+                                <TableColumn fx:id="colPurSupp" prefWidth="280.0" text="Supplier / Vendor Name" />
+                                <TableColumn fx:id="colPurGstin" prefWidth="160.0" text="Supplier GSTIN" />
+                                <TableColumn fx:id="colPurTaxable" prefWidth="120.0" text="Taxable (₹)" />
+                                <TableColumn fx:id="colPurTax" prefWidth="110.0" text="Tax (₹)" />
+                                <TableColumn fx:id="colPurTotal" prefWidth="130.0" text="Total Inward (₹)" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- TAB 3: CUSTOMER REPORTS -->
+                <Tab text="  C. Customer Reports  ">
+                    <VBox spacing="10.0" style="-fx-padding: 12 0 0 0;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Report: Customer-wise Sales &amp; History" style="-fx-font-weight: bold;" />
+                            <DatePicker fx:id="dtCustFrom" prefWidth="130.0" />
+                            <Label text="To:" style="-fx-font-weight: bold;" />
+                            <DatePicker fx:id="dtCustTo" prefWidth="130.0" />
+                            <TextField fx:id="txtSearchCustomer" prefWidth="200.0" promptText="Filter by Customer / Mobile..." />
+                            <Button onAction="#handleGenerateCustomerReports" text="⟳ Generate" styleClass="btn-primary" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#handleExportCustomerExcel" text="📥 Excel (.xlsx)" styleClass="btn-outline" />
+                            <Button onAction="#handleExportCustomerPdf" text="📄 PDF" styleClass="btn-outline" />
+                        </HBox>
+
+                        <TableView fx:id="tblCustomerReports" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCustReportName" prefWidth="260.0" text="Customer / Patient Name" />
+                                <TableColumn fx:id="colCustReportPhone" prefWidth="160.0" text="Phone / Mobile" />
+                                <TableColumn fx:id="colCustReportGstin" prefWidth="160.0" text="GSTIN" />
+                                <TableColumn fx:id="colCustReportInvoices" prefWidth="120.0" text="Total Invoices" />
+                                <TableColumn fx:id="colCustReportSales" prefWidth="160.0" text="Total Sales Volume (₹)" />
+                                <TableColumn fx:id="colCustReportOutstanding" prefWidth="160.0" text="Outstanding (₹)" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- TAB 4: INVENTORY REPORTS -->
+                <Tab text="  D. Inventory &amp; Available Stock  ">
+                    <VBox spacing="10.0" style="-fx-padding: 12 0 0 0;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Report:" style="-fx-font-weight: bold;" />
+                            <ComboBox fx:id="cmbInventoryReportType" prefWidth="260.0" />
+                            <TextField fx:id="txtSearchInventoryReport" prefWidth="220.0" promptText="Filter medicine / batch / rack..." />
+                            <Button onAction="#handleGenerateInventoryReports" text="⟳ Refresh Live Stock" styleClass="btn-primary" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#handleExportInventoryExcel" text="📥 Excel (.xlsx)" styleClass="btn-outline" />
+                            <Button onAction="#handleExportInventoryPdf" text="📄 PDF" styleClass="btn-outline" />
+                        </HBox>
+
+                        <!-- Live Stock Formula Banner -->
+                        <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #E6F7F5; -fx-padding: 6 12; -fx-background-radius: 6; -fx-border-color: #A7F3D0; -fx-border-width: 1;">
+                            <Label text="🛈 STOCK FORMULA:" style="-fx-font-weight: 900; -fx-text-fill: #0D9488; -fx-font-size: 11px;" />
+                            <Label text="Available Stock = Total Purchased + Opening Stock - Regular Sales (sale) - Counter Sales (counter_sales) - Stock Out" style="-fx-text-fill: #134E4A; -fx-font-size: 11px; -fx-font-weight: bold;" />
+                        </HBox>
+
+                        <TableView fx:id="tblInventoryReports" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colInvMed" prefWidth="220.0" text="Medicine Name" />
+                                <TableColumn fx:id="colInvForm" prefWidth="85.0" text="Form" />
+                                <TableColumn fx:id="colInvBatch" prefWidth="105.0" text="Batch No" />
+                                <TableColumn fx:id="colInvExp" prefWidth="95.0" text="Expiry Date" />
+                                <TableColumn fx:id="colInvRack" prefWidth="75.0" text="Rack" />
+                                <TableColumn fx:id="colInvPurchased" prefWidth="90.0" text="Purchased" />
+                                <TableColumn fx:id="colInvRegSales" prefWidth="90.0" text="Reg Sales" />
+                                <TableColumn fx:id="colInvCounterSales" prefWidth="95.0" text="Counter Sales" />
+                                <TableColumn fx:id="colInvAvailable" prefWidth="100.0" text="Available Stock" />
+                                <TableColumn fx:id="colInvMrp" prefWidth="85.0" text="MRP (₹)" />
+                                <TableColumn fx:id="colInvValuation" prefWidth="120.0" text="Valuation (₹)" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- TAB 5: CONDITIONAL OPERATIONS -->
+                <Tab text="  E. Conditional Operations  ">
+                    <VBox spacing="10.0" style="-fx-padding: 12 0 0 0;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Operations Audit Trail:" style="-fx-font-weight: bold;" />
+                            <DatePicker fx:id="dtOpsFrom" prefWidth="130.0" />
+                            <Label text="To:" style="-fx-font-weight: bold;" />
+                            <DatePicker fx:id="dtOpsTo" prefWidth="130.0" />
+                            <TextField fx:id="txtSearchOps" prefWidth="200.0" promptText="Filter by reason or medicine..." />
+                            <Button onAction="#handleGenerateOpsReports" text="⟳ Audit Trail" styleClass="btn-primary" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#handleExportOpsExcel" text="📥 Excel (.xlsx)" styleClass="btn-outline" />
+                            <Button onAction="#handleExportOpsPdf" text="📄 PDF" styleClass="btn-outline" />
+                        </HBox>
+
+                        <TableView fx:id="tblOpsReports" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colOpsTime" prefWidth="150.0" text="Date &amp; Time" />
+                                <TableColumn fx:id="colOpsType" prefWidth="170.0" text="Operation Type" />
+                                <TableColumn fx:id="colOpsMed" prefWidth="260.0" text="Medicine / Document" />
+                                <TableColumn fx:id="colOpsQty" prefWidth="80.0" text="Quantity" />
+                                <TableColumn fx:id="colOpsReason" prefWidth="300.0" text="Reason / Details" />
+                                <TableColumn fx:id="colOpsStatus" prefWidth="100.0" text="Status" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

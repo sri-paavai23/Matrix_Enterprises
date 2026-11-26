@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #0F172A;" stylesheets="@../styles/matrix-desktop.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.matrixai.controller.ScheduleH1Controller">
+   <top>
+      <VBox spacing="10.0" style="-fx-background-color: #1E293B; -fx-padding: 14; -fx-border-color: #334155; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <VBox>
+                     <children>
+                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #EF4444;" text="FORM 35 – SCHEDULE H1 DRUG INSPECTION REGISTER" />
+                        <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;" text="Statutory Compliance under Drugs &amp; Cosmetics Rules 1945" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleExportExcel" prefHeight="38.0" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="📥 Export Form 35 (Excel)" />
+               </children>
+            </HBox>
+
+            <!-- Date Range Controls -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label style="-fx-text-fill: #CBD5E1; -fx-font-weight: bold;" text="From:" />
+                  <DatePicker fx:id="dtFromDate" prefHeight="36.0" prefWidth="140.0" />
+                  <Label style="-fx-text-fill: #CBD5E1; -fx-font-weight: bold;" text="To:" />
+                  <DatePicker fx:id="dtToDate" prefHeight="36.0" prefWidth="140.0" />
+                  <Button onAction="#handleFilterRegister" prefHeight="36.0" style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold;" text="Filter Register" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblSummaryMetrics" style="-fx-text-fill: #38BDF8; -fx-font-weight: bold; -fx-font-size: 13px;" text="Total Entries: 0 | Dispensed Units: 0" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+
+   <center>
+      <VBox spacing="8.0" style="-fx-padding: 12;" BorderPane.alignment="CENTER">
+         <children>
+            <TableView fx:id="tblScheduleH1" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colSerial" prefWidth="45.0" text="#" />
+                  <TableColumn fx:id="colDate" prefWidth="95.0" text="Date" />
+                  <TableColumn fx:id="colInvoice" prefWidth="110.0" text="Invoice No" />
+                  <TableColumn fx:id="colPatient" prefWidth="130.0" text="Patient Name" />
+                  <TableColumn fx:id="colDoctor" prefWidth="130.0" text="Doctor Name" />
+                  <TableColumn fx:id="colDoctorReg" prefWidth="110.0" text="Doctor Reg No" />
+                  <TableColumn fx:id="colDrug" prefWidth="170.0" text="Schedule H1 Drug" />
+                  <TableColumn fx:id="colManufacturer" prefWidth="110.0" text="Manufacturer" />
+                  <TableColumn fx:id="colBatch" prefWidth="90.0" text="Batch No" />
+                  <TableColumn fx:id="colExpiry" prefWidth="85.0" text="Expiry" />
+                  <TableColumn fx:id="colQty" prefWidth="65.0" text="Qty" />
+                  <TableColumn fx:id="colRate" prefWidth="75.0" text="Rate (₹)" />
+                  <TableColumn fx:id="colTotal" prefWidth="85.0" text="Total (₹)" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
+

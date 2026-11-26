@@ -1,0 +1,19 @@
+{
+  "css.lint.vendorPrefix": "ignore",
+  "css.lint.compatibleVendorPrefixes": "ignore",
+  "css.lint.unknownAtRules": "ignore",
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#9b8376",
+    "titleBar.activeForeground": "#000000",
+    "titleBar.inactiveBackground": "#806a5e",
+    "titleBar.inactiveForeground": "#ffffff",
+    "activityBar.background": "#635248",
+    "activityBar.foreground": "#ffffff",
+    "activityBar.inactiveForeground": "#ffffff66",
+    "activityBar.border": "#ffffff33",
+    "statusBar.background": "#635248",
+    "statusBar.foreground": "#ffffff"
+  },
+  "java.compile.nullAnalysis.mode": "disabled",
+  "java.settings.url": ".settings/org.eclipse.jdt.core.prefs"
+}

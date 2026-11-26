@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane style="-fx-background-color: #F8FAFC;" stylesheets="@../styles/matrix-desktop.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.matrixai.controller.MasteryController">
+
+    <!-- Top Header -->
+    <top>
+        <VBox spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-padding: 14 20; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <StackPane prefHeight="36.0" prefWidth="36.0" style="-fx-background-color: #E6F7F5; -fx-background-radius: 8px;">
+                            <Label text="🏛" style="-fx-font-size: 18px;" />
+                        </StackPane>
+                        <VBox spacing="2.0">
+                            <Label text="MASTERY — PHARMACY MASTER DATA MANAGEMENT" style="-fx-font-size: 16px; -fx-font-weight: 900; -fx-text-fill: #172033;" />
+                            <Label text="Independent Master Data Configuration: Marketers, Manufacturers, Product Types, Suppliers, Doctors, and Customers" style="-fx-font-size: 11px; -fx-text-fill: #7B8494; -fx-font-weight: 600;" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblMasteryStatus" style="-fx-text-fill: #1C9A8E; -fx-font-weight: bold; -fx-font-size: 12px;" text="Mastery Repository Active" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <!-- Center TabPane with Subsections -->
+    <center>
+        <TabPane fx:id="tabPaneMastery" tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 10 16 16 16;">
+            <tabs>
+                <!-- 1. MARKETER MASTER -->
+                <Tab text="  Marketer Master  ">
+                    <VBox spacing="10.0" style="-fx-padding: 12 0 0 0;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <TextField fx:id="txtSearchMarketer" prefHeight="36.0" prefWidth="320.0" promptText="Search marketer by name or code..." />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#handleRefreshMarketers" text="⟳ Refresh" styleClass="btn-outline" />
+                            <Button onAction="#handleDeleteMarketer" text="✕ Delete" style="-fx-background-color: #FEE2E2; -fx-text-fill: #DC2626; -fx-font-weight: bold; -fx-padding: 6 14;" />
+                            <Button onAction="#handleEditMarketer" text="✎ Edit" styleClass="btn-outline" />
+                            <Button onAction="#handleAddMarketer" text="+ Add Marketer" styleClass="btn-primary" />
+                        </HBox>
+                        <TableView fx:id="tblMarketers" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colMktName" prefWidth="250.0" text="Marketer Name" />
+                                <TableColumn fx:id="colMktCode" prefWidth="120.0" text="Code" />
+                                <TableColumn fx:id="colMktContact" prefWidth="160.0" text="Contact Person" />
+                                <TableColumn fx:id="colMktPhone" prefWidth="140.0" text="Phone" />
+                                <TableColumn fx:id="colMktEmail" prefWidth="180.0" text="Email" />
+                                <TableColumn fx:id="colMktAddress" prefWidth="240.0" text="Address" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- 2. MANUFACTURER MASTER -->
+                <Tab text="  Manufacturer Master  ">
+                    <VBox spacing="10.0" style="-fx-padding: 12 0 0 0;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <TextField fx:id="txtSearchManufacturer" prefHeight="36.0" prefWidth="320.0" promptText="Search manufacturer by name or code..." />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#handleRefreshManufacturers" text="⟳ Refresh" styleClass="btn-outline" />
+                            <Button onAction="#handleDeleteManufacturer" text="✕ Delete" style="-fx-background-color: #FEE2E2; -fx-text-fill: #DC2626; -fx-font-weight: bold; -fx-padding: 6 14;" />
+                            <Button onAction="#handleEditManufacturer" text="✎ Edit" styleClass="btn-outline" />
+                            <Button onAction="#handleAddManufacturer" text="+ Add Manufacturer" styleClass="btn-primary" />
+                        </HBox>
+                        <TableView fx:id="tblManufacturers" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colMfrName" prefWidth="250.0" text="Manufacturer Name" />
+                                <TableColumn fx:id="colMfrCode" prefWidth="120.0" text="Code" />
+                                <TableColumn fx:id="colMfrContact" prefWidth="160.0" text="Contact Person" />
+                                <TableColumn fx:id="colMfrPhone" prefWidth="140.0" text="Phone" />
+                                <TableColumn fx:id="colMfrEmail" prefWidth="180.0" text="Email" />
+                                <TableColumn fx:id="colMfrAddress" prefWidth="240.0" text="Address" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- 3. PRODUCT TYPE MASTER -->
+                <Tab text="  Product Type Master  ">
+                    <VBox spacing="10.0" style="-fx-padding: 12 0 0 0;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <TextField fx:id="txtSearchProductType" prefHeight="36.0" prefWidth="320.0" promptText="Search product type or dosage form..." />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#handleRefreshProductTypes" text="⟳ Refresh" styleClass="btn-outline" />
+                            <Button onAction="#handleDeleteProductType" text="✕ Delete" style="-fx-background-color: #FEE2E2; -fx-text-fill: #DC2626; -fx-font-weight: bold; -fx-padding: 6 14;" />
+                            <Button onAction="#handleEditProductType" text="✎ Edit" styleClass="btn-outline" />
+                            <Button onAction="#handleAddProductType" text="+ Add Product Type" styleClass="btn-primary" />
+                        </HBox>
+                        <TableView fx:id="tblProductTypes" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colPtName" prefWidth="200.0" text="Type / Dosage Form" />
+                                <TableColumn fx:id="colPtCode" prefWidth="130.0" text="Code" />
+                                <TableColumn fx:id="colPtDesc" prefWidth="350.0" text="Description" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- 4. SUPPLIER MASTER (VENDORS) -->
+                <Tab text="  Supplier Master (Vendors)  ">
+                    <VBox spacing="10.0" style="-fx-padding: 12 0 0 0;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <TextField fx:id="txtSearchSupplier" prefHeight="36.0" prefWidth="320.0" promptText="Search supplier by company or GSTIN..." />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#handleRefreshSuppliers" text="⟳ Refresh" styleClass="btn-outline" />
+                            <Button onAction="#handleDeleteSupplier" text="✕ Delete" style="-fx-background-color: #FEE2E2; -fx-text-fill: #DC2626; -fx-font-weight: bold; -fx-padding: 6 14;" />
+                            <Button onAction="#handleEditSupplier" text="✎ Edit" styleClass="btn-outline" />
+                            <Button onAction="#handleAddSupplier" text="+ Add Supplier" styleClass="btn-primary" />
+                        </HBox>
+                        <TableView fx:id="tblSuppliers" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colSupName" prefWidth="250.0" text="Company Name" />
+                                <TableColumn fx:id="colSupGstin" prefWidth="150.0" text="GSTIN" />
+                                <TableColumn fx:id="colSupContact" prefWidth="160.0" text="Contact Person" />
+                                <TableColumn fx:id="colSupPhone" prefWidth="130.0" text="Phone" />
+                                <TableColumn fx:id="colSupEmail" prefWidth="180.0" text="Email" />
+                                <TableColumn fx:id="colSupAddress" prefWidth="220.0" text="Address" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- 5. DOCTOR & CUSTOMER MASTER -->
+                <Tab text="  Doctor &amp; Customer Master  ">
+                    <VBox spacing="12.0" style="-fx-padding: 12 0 0 0;">
+                        <!-- Doctors Section -->
+                        <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="REGISTERED MEDICAL PRACTITIONERS (DOCTORS):" style="-fx-font-weight: 800; -fx-font-size: 12px; -fx-text-fill: #1C9A8E;" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Button onAction="#handleDeleteDoctor" text="✕ Delete" style="-fx-background-color: #FEE2E2; -fx-text-fill: #DC2626; -fx-font-weight: bold; -fx-padding: 4 10;" />
+                                <Button onAction="#handleEditDoctor" text="✎ Edit" styleClass="btn-outline" />
+                                <Button onAction="#handleAddDoctor" text="+ Add Doctor" styleClass="btn-primary" />
+                            </HBox>
+                            <TableView fx:id="tblDoctors" prefHeight="180.0">
+                                <columns>
+                                    <TableColumn fx:id="colDocName" prefWidth="220.0" text="Doctor Name" />
+                                    <TableColumn fx:id="colDocReg" prefWidth="180.0" text="Medical Council Reg No" />
+                                    <TableColumn fx:id="colDocHospital" prefWidth="240.0" text="Hospital / Clinic" />
+                                    <TableColumn fx:id="colDocPhone" prefWidth="150.0" text="Phone" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+
+                        <Separator style="-fx-background-color: #E5E7EB;" />
+
+                        <!-- Customers Section -->
+                        <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="REGISTERED CUSTOMERS / PATIENTS:" style="-fx-font-weight: 800; -fx-font-size: 12px; -fx-text-fill: #1C9A8E;" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Button onAction="#handleDeleteCustomer" text="✕ Delete" style="-fx-background-color: #FEE2E2; -fx-text-fill: #DC2626; -fx-font-weight: bold; -fx-padding: 4 10;" />
+                                <Button onAction="#handleEditCustomer" text="✎ Edit" styleClass="btn-outline" />
+                                <Button onAction="#handleAddCustomer" text="+ Add Customer" styleClass="btn-primary" />
+                            </HBox>
+                            <TableView fx:id="tblCustomers" prefHeight="180.0">
+                                <columns>
+                                    <TableColumn fx:id="colCustName" prefWidth="220.0" text="Customer Name" />
+                                    <TableColumn fx:id="colCustPhone" prefWidth="150.0" text="Phone / Mobile" />
+                                    <TableColumn fx:id="colCustGstin" prefWidth="160.0" text="GSTIN (Optional)" />
+                                    <TableColumn fx:id="colCustAddress" prefWidth="280.0" text="Address" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane style="-fx-background-color: #F8FAFC;" stylesheets="@../styles/matrix-desktop.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.matrixai.controller.AccountingController">
+   <top>
+      <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-padding: 14 18; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label style="-fx-font-size: 16px; -fx-font-weight: 800; -fx-text-fill: #172033;" text="DOUBLE-ENTRY ACCOUNTING &amp; GENERAL LEDGER" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblTrialBalanceStatus" style="-fx-background-color: #ECFDF5; -fx-text-fill: #16A36A; -fx-padding: 6 12; -fx-background-radius: 4; -fx-border-color: #A7F3D0; -fx-border-width: 1; -fx-border-radius: 4; -fx-font-weight: bold; -fx-font-size: 12px;" text="✓ TRIAL BALANCE: BALANCED (Σ Dr = Σ Cr)" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+         <tabs>
+            <!-- Tab 1: Trial Balance -->
+            <Tab text="Trial Balance">
+               <content>
+                  <VBox spacing="10.0" style="-fx-padding: 16 20;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="As of Date:" />
+                              <DatePicker fx:id="dtTrialBalanceDate" prefHeight="36.0" prefWidth="150.0" />
+                              <Button onAction="#handleRefreshTrialBalance" prefHeight="36.0" styleClass="btn-primary" text="Recalculate Trial Balance" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="lblTrialTotals" style="-fx-text-fill: #1C9A8E; -fx-font-size: 14px; -fx-font-weight: bold;" text="Total Dr: ₹ 0.00 | Total Cr: ₹ 0.00" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblTrialBalance" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colTbCode" prefWidth="90.0" text="Code" />
+                              <TableColumn fx:id="colTbName" prefWidth="260.0" text="Ledger Account Name" />
+                              <TableColumn fx:id="colTbGroup" prefWidth="180.0" text="Account Group" />
+                              <TableColumn fx:id="colTbDebit" prefWidth="140.0" text="Debit Balance (₹)" />
+                              <TableColumn fx:id="colTbCredit" prefWidth="140.0" text="Credit Balance (₹)" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- Tab 2: Ledger Statement Drilldown -->
+            <Tab text="Ledger Account Statement">
+               <content>
+                  <VBox spacing="10.0" style="-fx-padding: 16 20;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="Select Ledger:" />
+                              <ComboBox fx:id="cmbLedgers" prefHeight="36.0" prefWidth="260.0" />
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="From:" />
+                              <DatePicker fx:id="dtLedgerFrom" prefHeight="36.0" prefWidth="130.0" />
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="To:" />
+                              <DatePicker fx:id="dtLedgerTo" prefHeight="36.0" prefWidth="130.0" />
+                              <Button onAction="#handleLoadLedgerStatement" prefHeight="36.0" styleClass="btn-primary" text="View Statement" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblLedgerStatement" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colStmtDate" prefWidth="100.0" text="Date" />
+                              <TableColumn fx:id="colStmtVoucher" prefWidth="140.0" text="Voucher No" />
+                              <TableColumn fx:id="colStmtNarration" prefWidth="350.0" text="Particulars / Narration" />
+                              <TableColumn fx:id="colStmtDebit" prefWidth="120.0" text="Debit (₹)" />
+                              <TableColumn fx:id="colStmtCredit" prefWidth="120.0" text="Credit (₹)" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- Tab 3: Profit and Loss Statement -->
+            <Tab text="Profit &amp; Loss Statement">
+               <content>
+                  <VBox spacing="14.0" style="-fx-padding: 16 20;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="Period From:" />
+                              <DatePicker fx:id="dtPnlFrom" prefHeight="36.0" prefWidth="130.0" />
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="To:" />
+                              <DatePicker fx:id="dtPnlTo" prefHeight="36.0" prefWidth="130.0" />
+                              <Button onAction="#handleGeneratePnl" prefHeight="36.0" styleClass="btn-primary" text="Calculate Profit &amp; Loss" />
+                           </children>
+                        </HBox>
+                        <HBox spacing="12.0">
+                           <children>
+                              <VBox prefHeight="85.0" prefWidth="200.0" styleClass="matrix-card" style="-fx-border-color: #3B82F6; -fx-border-width: 0 0 0 4;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #3B82F6; -fx-font-size: 11px; -fx-font-weight: bold;" text="NET SALES REVENUE" />
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblNetRevenue" style="-fx-text-fill: #172033; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="85.0" prefWidth="200.0" styleClass="matrix-card" style="-fx-border-color: #F59E0B; -fx-border-width: 0 0 0 4;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #F59E0B; -fx-font-size: 11px; -fx-font-weight: bold;" text="COST OF GOODS SOLD (COGS)" />
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblCogs" style="-fx-text-fill: #172033; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="85.0" prefWidth="200.0" styleClass="matrix-card" style="-fx-border-color: #16A36A; -fx-border-width: 0 0 0 4;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #16A36A; -fx-font-size: 11px; -fx-font-weight: bold;" text="GROSS PROFIT" />
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblGrossProfit" style="-fx-text-fill: #16A36A; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00 (0.0%)" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="85.0" prefWidth="200.0" styleClass="matrix-card" style="-fx-border-color: #EF4444; -fx-border-width: 0 0 0 4;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #EF4444; -fx-font-size: 11px; -fx-font-weight: bold;" text="OPERATING EXPENSES" />
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblTotalExpenses" style="-fx-text-fill: #EF4444; -fx-font-size: 16px; -fx-font-weight: bold;" text="₹ 0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="85.0" prefWidth="220.0" styleClass="matrix-card" style="-fx-border-color: #1C9A8E; -fx-border-width: 0 0 0 4;" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #1C9A8E; -fx-font-size: 11px; -fx-font-weight: bold;" text="NET PROFIT / LOSS" />
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblNetProfit" style="-fx-text-fill: #1C9A8E; -fx-font-size: 18px; -fx-font-weight: 900;" text="₹ 0.00 (0.0%)" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="Operating Expenses Breakdown:" />
+                        <TableView fx:id="tblExpenses" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colExpName" prefWidth="300.0" text="Expense Account" />
+                              <TableColumn fx:id="colExpGroup" prefWidth="200.0" text="Group" />
+                              <TableColumn fx:id="colExpAmount" prefWidth="180.0" text="Amount (₹)" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- Tab 4: Balance Sheet -->
+            <Tab text="Balance Sheet">
+               <content>
+                  <VBox spacing="14.0" style="-fx-padding: 16 20;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="As of Date:" />
+                              <DatePicker fx:id="dtBsDate" prefHeight="36.0" prefWidth="150.0" />
+                              <Button onAction="#handleGenerateBalanceSheet" prefHeight="36.0" styleClass="btn-primary" text="Generate Balance Sheet" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="lblBsStatus" style="-fx-background-color: #ECFDF5; -fx-text-fill: #16A36A; -fx-padding: 6 12; -fx-background-radius: 4; -fx-border-color: #A7F3D0; -fx-border-width: 1; -fx-border-radius: 4; -fx-font-weight: bold;" text="✓ ASSETS = LIABILITIES + EQUITY" />
+                           </children>
+                        </HBox>
+                        <HBox spacing="14.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <!-- Left Box: Assets -->
+                              <VBox spacing="10.0" styleClass="matrix-card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #1C9A8E; -fx-font-size: 15px; -fx-font-weight: bold;" text="ASSETS" />
+                                    <HBox><children><Label style="-fx-text-fill: #7B8494;" text="Cash in Hand:" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsCash" style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="₹ 0.00" /></children></HBox>
+                                    <HBox><children><Label style="-fx-text-fill: #7B8494;" text="Bank Balances (Current/UPI/Card):" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsBank" style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="₹ 0.00" /></children></HBox>
+                                    <HBox><children><Label style="-fx-text-fill: #7B8494;" text="Sundry Debtors (Receivables):" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsDebtors" style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="₹ 0.00" /></children></HBox>
+                                    <HBox><children><Label style="-fx-text-fill: #7B8494;" text="Closing Inventory Stock (At Cost):" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsStock" style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="₹ 0.00" /></children></HBox>
+                                    <HBox><children><Label style="-fx-text-fill: #7B8494;" text="Input GST Tax Credits:" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsInputGst" style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="₹ 0.00" /></children></HBox>
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <HBox style="-fx-border-color: #E5E7EB; -fx-border-width: 1 0 0 0; -fx-padding: 8 0 0 0;"><children><Label style="-fx-text-fill: #1C9A8E; -fx-font-weight: bold; -fx-font-size: 14px;" text="TOTAL ASSETS:" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsTotalAssets" style="-fx-text-fill: #1C9A8E; -fx-font-weight: bold; -fx-font-size: 15px;" text="₹ 0.00" /></children></HBox>
+                                 </children>
+                              </VBox>
+
+                              <!-- Right Box: Liabilities & Equity -->
+                              <VBox spacing="10.0" styleClass="matrix-card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-text-fill: #16A36A; -fx-font-size: 15px; -fx-font-weight: bold;" text="LIABILITIES &amp; EQUITY" />
+                                    <HBox><children><Label style="-fx-text-fill: #7B8494;" text="Sundry Creditors (Vendor Payables):" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsCreditors" style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="₹ 0.00" /></children></HBox>
+                                    <HBox><children><Label style="-fx-text-fill: #7B8494;" text="Output GST Tax Liabilities:" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsOutputGst" style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="₹ 0.00" /></children></HBox>
+                                    <HBox><children><Label style="-fx-text-fill: #7B8494;" text="Capital Account (Owner Equity):" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsCapital" style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="₹ 0.00" /></children></HBox>
+                                    <HBox><children><Label style="-fx-text-fill: #7B8494;" text="Retained Earnings (Period Net Profit):" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsRetained" style="-fx-text-fill: #16A36A; -fx-font-weight: bold;" text="₹ 0.00" /></children></HBox>
+                                    <Region VBox.vgrow="ALWAYS" />
+                                    <HBox style="-fx-border-color: #E5E7EB; -fx-border-width: 1 0 0 0; -fx-padding: 8 0 0 0;"><children><Label style="-fx-text-fill: #16A36A; -fx-font-weight: bold; -fx-font-size: 14px;" text="TOTAL LIABILITIES &amp; EQUITY:" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBsTotalLiabEquity" style="-fx-text-fill: #16A36A; -fx-font-weight: bold; -fx-font-size: 15px;" text="₹ 0.00" /></children></HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- Tab 5: Cash and Bank Running Statement -->
+            <Tab text="Cash &amp; Bank Accounts">
+               <content>
+                  <VBox spacing="10.0" style="-fx-padding: 16 20;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="From:" />
+                              <DatePicker fx:id="dtCashFrom" prefHeight="36.0" prefWidth="130.0" />
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="To:" />
+                              <DatePicker fx:id="dtCashTo" prefHeight="36.0" prefWidth="130.0" />
+                              <Button onAction="#handleRefreshCashBank" prefHeight="36.0" styleClass="btn-primary" text="Refresh Accounts" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="lblCashTotals" style="-fx-text-fill: #1C9A8E; -fx-font-weight: bold; -fx-font-size: 13px;" text="Total Closing: ₹ 0.00" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblCashBank" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colCashName" prefWidth="280.0" text="Account Name" />
+                              <TableColumn fx:id="colCashOpening" prefWidth="150.0" text="Opening Balance (₹)" />
+                              <TableColumn fx:id="colCashReceipts" prefWidth="150.0" text="Total Receipts / Dr (₹)" />
+                              <TableColumn fx:id="colCashPayments" prefWidth="150.0" text="Total Payments / Cr (₹)" />
+                              <TableColumn fx:id="colCashClosing" prefWidth="160.0" text="Closing Balance (₹)" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- Tab 6: Manual Journal Voucher Entry -->
+            <Tab text="Post Journal Voucher">
+               <content>
+                  <VBox spacing="14.0" style="-fx-padding: 18 20;">
+                     <children>
+                        <Label style="-fx-text-fill: #172033; -fx-font-size: 15px; -fx-font-weight: bold;" text="Manual Double-Entry Journal Voucher (Enforced Σ Dr = Σ Cr)" />
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="Voucher Type:" />
+                              <ComboBox fx:id="cmbVoucherType" prefHeight="36.0" prefWidth="160.0" />
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="Date:" />
+                              <DatePicker fx:id="dtVoucherDate" prefHeight="36.0" prefWidth="130.0" />
+                              <Label style="-fx-text-fill: #172033; -fx-font-weight: bold;" text="Narration:" />
+                              <TextField fx:id="txtVoucherNarration" prefHeight="36.0" prefWidth="350.0" promptText="Enter transaction narration..." HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+
+                        <VBox spacing="10.0" styleClass="matrix-card">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                 <children>
+                                    <Label prefWidth="80.0" style="-fx-text-fill: #1C9A8E; -fx-font-weight: bold;" text="Line 1 (Dr):" />
+                                    <ComboBox fx:id="cmbLine1Ledger" prefHeight="36.0" prefWidth="280.0" promptText="Select Debit Account" />
+                                    <Label style="-fx-text-fill: #7B8494;" text="Debit Amount (₹):" />
+                                    <TextField fx:id="txtLine1Dr" prefHeight="36.0" prefWidth="140.0" promptText="0.00" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                 <children>
+                                    <Label prefWidth="80.0" style="-fx-text-fill: #16A36A; -fx-font-weight: bold;" text="Line 2 (Cr):" />
+                                    <ComboBox fx:id="cmbLine2Ledger" prefHeight="36.0" prefWidth="280.0" promptText="Select Credit Account" />
+                                    <Label style="-fx-text-fill: #7B8494;" text="Credit Amount (₹):" />
+                                    <TextField fx:id="txtLine2Cr" prefHeight="36.0" prefWidth="140.0" promptText="0.00" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+
+                        <HBox alignment="CENTER_RIGHT" spacing="14.0">
+                           <children>
+                              <Button onAction="#handleSaveJournalVoucher" prefHeight="38.0" prefWidth="200.0" styleClass="btn-success" text="✓ Post Journal Voucher" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>
