@@ -177,7 +177,7 @@ public class PosBillingController {
 
             {
                 textField.setAlignment(Pos.CENTER);
-                textField.setStyle("-fx-pref-width: 65px; -fx-padding: 2;");
+                textField.setStyle("-fx-pref-width: 70px; -fx-min-width: 60px; -fx-font-size: 14px; -fx-font-weight: 900; -fx-text-fill: #0F172A; -fx-background-color: #FFFFFF; -fx-border-color: #0D9488; -fx-border-width: 2px; -fx-border-radius: 6px; -fx-padding: 3px 4px;");
                 textField.setOnAction(e -> commitInput());
                 textField.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
                     if (!isNowFocused && isEditing()) {
@@ -239,6 +239,7 @@ public class PosBillingController {
             public void cancelEdit() {
                 super.cancelEdit();
                 setText(getItem() != null ? String.valueOf(getItem()) : "");
+                setStyle("-fx-font-size: 14px; -fx-font-weight: 900; -fx-text-fill: #0F172A; -fx-alignment: CENTER;");
                 setGraphic(null);
             }
 
@@ -256,6 +257,7 @@ public class PosBillingController {
                     setText(String.valueOf(item));
                     setGraphic(null);
                     setAlignment(Pos.CENTER);
+                    setStyle("-fx-font-size: 14px; -fx-font-weight: 900; -fx-text-fill: #0F172A; -fx-alignment: CENTER;");
                 }
             }
         });
@@ -282,7 +284,7 @@ public class PosBillingController {
 
             {
                 textField.setAlignment(Pos.CENTER_RIGHT);
-                textField.setStyle("-fx-pref-width: 65px; -fx-padding: 2;");
+                textField.setStyle("-fx-pref-width: 65px; -fx-min-width: 55px; -fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-background-color: #FFFFFF; -fx-border-color: #0D9488; -fx-border-width: 1.5px; -fx-border-radius: 4px; -fx-padding: 3px 4px;");
                 textField.setOnAction(e -> commitInput());
                 textField.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
                     if (!isNowFocused && isEditing()) {
@@ -339,6 +341,7 @@ public class PosBillingController {
             public void cancelEdit() {
                 super.cancelEdit();
                 setText(getItem() != null ? String.format("%.1f%%", getItem()) : "");
+                setStyle("-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #0F172A; -fx-alignment: CENTER_RIGHT;");
                 setGraphic(null);
             }
 
@@ -356,6 +359,7 @@ public class PosBillingController {
                     setText(String.format("%.1f%%", item));
                     setGraphic(null);
                     setAlignment(Pos.CENTER_RIGHT);
+                    setStyle("-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #0F172A; -fx-alignment: CENTER_RIGHT;");
                 }
             }
         });

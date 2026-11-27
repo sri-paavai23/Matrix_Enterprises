@@ -15,17 +15,17 @@
    <top>
       <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-padding: 12 16; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
          <children>
-            <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
-                  <Label style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: #172033;" text="[F2] MEDICINE SEARCH:" />
-                  <TextField fx:id="txtSearchProduct" prefHeight="38.0" prefWidth="440.0" promptText="Type Medicine Name, Salt, HSN or scan barcode..." styleClass="pos-search-input" />
-                  <Label style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: #172033;" text="QTY:" />
-                  <TextField fx:id="txtQuantity" alignment="CENTER" prefHeight="38.0" prefWidth="70.0" promptText="Qty" text="1" styleClass="pos-search-input" />
-                  <Button fx:id="btnAddSelected" onAction="#handleAddSearchResult" prefHeight="38.0" styleClass="btn-primary" text="+ ADD TO BILL [Enter]" />
+                  <Label minWidth="-Infinity" style="-fx-font-size: 12px; -fx-font-weight: 800; -fx-text-fill: #172033;" text="[F2] SEARCH:" />
+                  <TextField fx:id="txtSearchProduct" minWidth="240.0" prefHeight="40.0" prefWidth="360.0" promptText="Type Medicine Name, Salt, HSN or scan barcode..." styleClass="pos-search-input" HBox.hgrow="ALWAYS" />
+                  <Label minWidth="-Infinity" style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: #1C9A8E;" text="QTY:" />
+                  <TextField fx:id="txtQuantity" alignment="CENTER" minWidth="80.0" prefWidth="85.0" maxWidth="100.0" prefHeight="40.0" promptText="Qty" text="1" style="-fx-font-size: 16px; -fx-font-weight: 900; -fx-text-fill: #0F172A; -fx-background-color: #FFFFFF; -fx-border-color: #1C9A8E; -fx-border-width: 2px; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 4px 6px; -fx-alignment: CENTER;" />
+                  <Button fx:id="btnAddSelected" minWidth="-Infinity" onAction="#handleAddSearchResult" prefHeight="40.0" prefWidth="160.0" styleClass="btn-primary" text="+ ADD TO BILL [Enter]" />
 
-                  <Region HBox.hgrow="ALWAYS" />
+                  <Region minWidth="10.0" HBox.hgrow="SOMETIMES" />
 
-                  <Label fx:id="lblScheduleH1Alert" style="-fx-background-color: #FEF2F2; -fx-text-fill: #EF4444; -fx-padding: 6 12; -fx-background-radius: 4; -fx-border-color: #FECACA; -fx-border-width: 1; -fx-border-radius: 4; -fx-font-weight: bold; -fx-font-size: 12px;" text="⚠️ SCHEDULE H1 DRUG IN CART: DOCTOR REG NO MANDATORY" visible="false" />
+                  <Label fx:id="lblScheduleH1Alert" minWidth="-Infinity" style="-fx-background-color: #FEF2F2; -fx-text-fill: #EF4444; -fx-padding: 6 10; -fx-background-radius: 4; -fx-border-color: #FECACA; -fx-border-width: 1; -fx-border-radius: 4; -fx-font-weight: bold; -fx-font-size: 11px;" text="⚠️ SCHEDULE H1 MANDATE" visible="false" />
                </children>
             </HBox>
 
@@ -54,7 +54,7 @@
                   <TableColumn fx:id="colCartName" prefWidth="280.0" text="Medicine / Item Description" />
                   <TableColumn fx:id="colCartBatch" prefWidth="110.0" text="Batch No" />
                   <TableColumn fx:id="colCartExp" prefWidth="85.0" text="Expiry" />
-                  <TableColumn fx:id="colCartQty" prefWidth="80.0" text="Qty" />
+                  <TableColumn fx:id="colCartQty" minWidth="85.0" prefWidth="90.0" text="Qty" />
                   <TableColumn fx:id="colCartMrp" prefWidth="90.0" text="MRP (₹)" />
                   <TableColumn fx:id="colCartDisc" prefWidth="80.0" text="Disc %" />
                   <TableColumn fx:id="colCartGst" prefWidth="75.0" text="GST %" />
