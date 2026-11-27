@@ -112,8 +112,3 @@ INSERT IGNORE INTO `marketer_master` (`id`, `name`, `code`, `createdAt`, `update
 ('mkt_torrent', 'Torrent Pharmaceuticals', 'TORRENT', NOW(), NOW()),
 ('mkt_abbott', 'Abbott India Ltd', 'ABBOTT', NOW(), NOW())
 ON DUPLICATE KEY UPDATE `updatedAt` = NOW();
-
--- 8. Add email & address to vendor and hospital to doctor
-ALTER TABLE `vendor` ADD COLUMN `email` varchar(191) DEFAULT NULL;
-ALTER TABLE `vendor` ADD COLUMN `address` text DEFAULT NULL;
-ALTER TABLE `doctor` ADD COLUMN `hospital` varchar(191) DEFAULT NULL;
