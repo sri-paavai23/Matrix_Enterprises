@@ -1,27 +1,30 @@
-2026-11-27 07:16:15.490 [JavaFX-Launcher] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Starting...
-2026-11-27 07:16:15.799 [JavaFX-Launcher] INFO  com.zaxxer.hikari.pool.HikariPool - MatrixPharmacyHikariPool - Added connection org.mariadb.jdbc.Connection@3c8e4769
-2026-11-27 07:16:15.804 [JavaFX-Launcher] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Start completed.
-2026-11-27 07:16:16.895 [JavaFX-Launcher] WARN  o.m.jdbc.message.server.ErrorPacket - Error: 1193-HY000: Unknown system variable 'WSREP_ON'
-2026-11-27 07:16:16.897 [JavaFX-Launcher] WARN  o.m.jdbc.message.server.ErrorPacket - Error: 1243-HY000: Unknown prepared statement handler (4294967295) given to mysqld_stmt_execute
-2026-11-27 07:16:16.926 [JavaFX-Launcher] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:mariadb://localhost/pharmacy_db (MariaDB 12.3)
-2026-11-27 07:16:16.974 [JavaFX-Launcher] WARN  o.f.c.i.database.base.Database - Flyway upgrade recommended: MariaDB 12.3 is newer than this version of Flyway and support has not been tested. The latest supported version of MariaDB is 11.2.
-2026-11-27 07:16:17.179 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.173s)
-2026-11-27 07:16:17.213 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbMigrate - Current version of schema `pharmacy_db`: 1.0.4
-2026-11-27 07:16:17.224 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbMigrate - Schema `pharmacy_db` is up to date. No migration necessary.
-2026-11-27 07:16:20.216 [JavaFX-Launcher] WARN  org.hibernate.orm.deprecation - HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-27 07:16:25.255 [JavaFX-Launcher] INFO  com.matrixai.service.AuthService - Synchronizing source-configured credentials and normalizing user roles...
-2026-11-27 07:16:25.593 [JavaFX-Launcher] INFO  com.matrixai.service.AuthService - Credential synchronization complete. Two-role RBAC active (ADMIN & STAFF).
-2026-11-27 07:20:04.082 [JavaFX-Launcher] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Starting...
-2026-11-27 07:20:04.263 [JavaFX-Launcher] INFO  com.zaxxer.hikari.pool.HikariPool - MatrixPharmacyHikariPool - Added connection org.mariadb.jdbc.Connection@841b8c4
-2026-11-27 07:20:04.265 [JavaFX-Launcher] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Start completed.
-2026-11-27 07:20:04.670 [JavaFX-Launcher] WARN  o.m.jdbc.message.server.ErrorPacket - Error: 1193-HY000: Unknown system variable 'WSREP_ON'
-2026-11-27 07:20:04.671 [JavaFX-Launcher] WARN  o.m.jdbc.message.server.ErrorPacket - Error: 1243-HY000: Unknown prepared statement handler (4294967295) given to mysqld_stmt_execute
-2026-11-27 07:20:04.676 [JavaFX-Launcher] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:mariadb://localhost/pharmacy_db (MariaDB 12.3)
-2026-11-27 07:20:04.690 [JavaFX-Launcher] WARN  o.f.c.i.database.base.Database - Flyway upgrade recommended: MariaDB 12.3 is newer than this version of Flyway and support has not been tested. The latest supported version of MariaDB is 11.2.
-2026-11-27 07:20:04.740 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.038s)
-2026-11-27 07:20:04.755 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbMigrate - Current version of schema `pharmacy_db`: 1.0.4
-2026-11-27 07:20:04.760 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbMigrate - Schema `pharmacy_db` is up to date. No migration necessary.
-2026-11-27 07:20:05.358 [JavaFX-Launcher] WARN  org.hibernate.orm.deprecation - HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-27 07:20:08.182 [JavaFX-Launcher] INFO  com.matrixai.service.AuthService - Synchronizing source-configured credentials and normalizing user roles...
-2026-11-27 07:20:08.343 [JavaFX-Launcher] INFO  com.matrixai.service.AuthService - Credential synchronization complete. Two-role RBAC active (ADMIN & STAFF).
-2026-11-27 07:20:16.448 [JavaFX Application Thread] INFO  com.matrixai.service.AuthService - User 'Administrator' [ADMIN] authenticated successfully. Session created.
+2026-12-01 21:15:54.690 [JavaFX-Launcher] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Starting...
+2026-12-01 21:15:54.909 [JavaFX-Launcher] INFO  com.zaxxer.hikari.pool.HikariPool - MatrixPharmacyHikariPool - Added connection org.mariadb.jdbc.Connection@5f89c426
+2026-12-01 21:15:54.911 [JavaFX-Launcher] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Start completed.
+2026-12-01 21:15:55.298 [JavaFX-Launcher] WARN  o.m.jdbc.message.server.ErrorPacket - Error: 1193-HY000: Unknown system variable 'WSREP_ON'
+2026-12-01 21:15:55.300 [JavaFX-Launcher] WARN  o.m.jdbc.message.server.ErrorPacket - Error: 1243-HY000: Unknown prepared statement handler (4294967295) given to mysqld_stmt_execute
+2026-12-01 21:15:55.317 [JavaFX-Launcher] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:mariadb://localhost/pharmacy_db (MariaDB 12.3)
+2026-12-01 21:15:55.334 [JavaFX-Launcher] WARN  o.f.c.i.database.base.Database - Flyway upgrade recommended: MariaDB 12.3 is newer than this version of Flyway and support has not been tested. The latest supported version of MariaDB is 11.2.
+2026-12-01 21:15:55.387 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.041s)
+2026-12-01 21:15:55.399 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbMigrate - Current version of schema `pharmacy_db`: 1.0.4
+2026-12-01 21:15:55.404 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbMigrate - Schema `pharmacy_db` is up to date. No migration necessary.
+2026-12-01 21:15:56.233 [JavaFX-Launcher] WARN  org.hibernate.orm.deprecation - HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-01 21:15:58.907 [JavaFX-Launcher] INFO  com.matrixai.service.AuthService - Synchronizing source-configured credentials and normalizing user roles...
+2026-12-01 21:15:59.110 [JavaFX-Launcher] INFO  com.matrixai.service.AuthService - Credential synchronization complete. Two-role RBAC active (ADMIN & STAFF).
+2026-12-01 21:17:19.168 [JavaFX-Launcher] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Starting...
+2026-12-01 21:17:19.363 [JavaFX-Launcher] INFO  com.zaxxer.hikari.pool.HikariPool - MatrixPharmacyHikariPool - Added connection org.mariadb.jdbc.Connection@4d1a320a
+2026-12-01 21:17:19.368 [JavaFX-Launcher] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Start completed.
+2026-12-01 21:17:19.676 [JavaFX-Launcher] WARN  o.m.jdbc.message.server.ErrorPacket - Error: 1193-HY000: Unknown system variable 'WSREP_ON'
+2026-12-01 21:17:19.676 [JavaFX-Launcher] WARN  o.m.jdbc.message.server.ErrorPacket - Error: 1243-HY000: Unknown prepared statement handler (4294967295) given to mysqld_stmt_execute
+2026-12-01 21:17:19.682 [JavaFX-Launcher] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:mariadb://localhost/pharmacy_db (MariaDB 12.3)
+2026-12-01 21:17:19.697 [JavaFX-Launcher] WARN  o.f.c.i.database.base.Database - Flyway upgrade recommended: MariaDB 12.3 is newer than this version of Flyway and support has not been tested. The latest supported version of MariaDB is 11.2.
+2026-12-01 21:17:19.744 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbValidate - Successfully validated 6 migrations (execution time 00:00.036s)
+2026-12-01 21:17:19.759 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbMigrate - Current version of schema `pharmacy_db`: 1.0.4
+2026-12-01 21:17:19.764 [JavaFX-Launcher] INFO  o.f.core.internal.command.DbMigrate - Schema `pharmacy_db` is up to date. No migration necessary.
+2026-12-01 21:17:20.433 [JavaFX-Launcher] WARN  org.hibernate.orm.deprecation - HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-01 21:17:22.871 [JavaFX-Launcher] INFO  com.matrixai.service.AuthService - Synchronizing source-configured credentials and normalizing user roles...
+2026-12-01 21:17:23.085 [JavaFX-Launcher] INFO  com.matrixai.service.AuthService - Credential synchronization complete. Two-role RBAC active (ADMIN & STAFF).
+2026-12-01 21:17:41.109 [JavaFX Application Thread] INFO  com.matrixai.service.AuthService - User 'Administrator' [ADMIN] authenticated successfully. Session created.
+2026-12-01 21:17:50.590 [JavaFX Application Thread] INFO  com.matrixai.service.AuthService - User 'Staff Cashier' [STAFF] authenticated successfully. Session created.
+2026-12-01 21:45:57.953 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Shutdown initiated...
+2026-12-01 21:45:57.965 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - MatrixPharmacyHikariPool - Shutdown completed.
